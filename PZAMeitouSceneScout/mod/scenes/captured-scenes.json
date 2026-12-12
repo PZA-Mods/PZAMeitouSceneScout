@@ -1,0 +1,922 @@
+[
+  {
+    "biomeId": "57726-rebirth.mod",
+    "biomeName": "Stobe\u0027s Garden",
+    "spotName": "Stobe\u0027s Garden",
+    "cameraCode": "016AE5BE47A4211F435353044792B7B53F4D5474BC0080D443",
+    "target": [
+      97738.8,
+      159.1,
+      33875.3
+    ],
+    "eye": [
+      98158.9,
+      152.8,
+      33939.3
+    ],
+    "yawDeg": 81.34,
+    "pitchDeg": -0.85,
+    "distance": 425,
+    "fovDeg": 45,
+    "hour": 13.47,
+    "note": "",
+    "capturedUtc": "2026-12-07T03:10:30Z"
+  },
+  {
+    "biomeId": "55678-rebirth.mod",
+    "biomeName": "Venge",
+    "spotName": "Venge (Tower of Abuse)",
+    "cameraCode": "015017C14650048E44DCAA8F4693B9F8BFB88E2E3E0000FA44",
+    "target": [
+      24715.7,
+      1136.1,
+      18389.4
+    ],
+    "eye": [
+      22879.7,
+      1475.4,
+      17672.3
+    ],
+    "yawDeg": -111.34,
+    "pitchDeg": 9.77,
+    "distance": 2000,
+    "fovDeg": 45,
+    "hour": 14.81,
+    "note": "",
+    "capturedUtc": "2026-12-07T03:12:59Z"
+  },
+  {
+    "biomeId": "42091-rebirth.mod",
+    "biomeName": "Obedience",
+    "spotName": "Obedience (Giant Hands)",
+    "cameraCode": "0141658DC72A904943ED0364C72C5420C05DBF1BBE87885043",
+    "target": [
+      -72394.5,
+      201.6,
+      -58371.9
+    ],
+    "eye": [
+      -72517,
+      170,
+      -58537.7
+    ],
+    "yawDeg": -143.53,
+    "pitchDeg": -8.71,
+    "distance": 208.5,
+    "fovDeg": 45,
+    "hour": 16.12,
+    "note": "",
+    "capturedUtc": "2026-12-07T03:15:22Z"
+  },
+  {
+    "biomeId": "48447-Newwworld.mod",
+    "biomeName": "The Swamp",
+    "spotName": "The Swamp (Shark)",
+    "cameraCode": "01F81335C716F77F43C62F41476131753EAA5BDD3BDD9B7142",
+    "target": [
+      -46356,
+      256,
+      49455.8
+    ],
+    "eye": [
+      -46341.6,
+      256.4,
+      49514.4
+    ],
+    "yawDeg": 13.72,
+    "pitchDeg": 0.39,
+    "distance": 60.4,
+    "fovDeg": 45,
+    "hour": 16.4,
+    "note": "",
+    "capturedUtc": "2026-12-07T03:22:42Z"
+  },
+  {
+    "biomeId": "18890-rebirth.mod",
+    "biomeName": "Fog Islands",
+    "spotName": "Fog Islands (Mongrel)",
+    "cameraCode": "0131329EC70B53C144547222C7FA63324075589B3C00D0CF44",
+    "target": [
+      -80996.4,
+      1546.6,
+      -41586.3
+    ],
+    "eye": [
+      -80419.8,
+      1578.1,
+      -43145.3
+    ],
+    "yawDeg": 159.7,
+    "pitchDeg": 1.09,
+    "distance": 1662.5,
+    "fovDeg": 45,
+    "hour": 12.29,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:40:14Z"
+  },
+  {
+    "biomeId": "18890-rebirth.mod",
+    "biomeName": "Fog Islands",
+    "spotName": "Fog Islands (Mongrel)",
+    "cameraCode": "018F4E9EC7A4E1E243716837C781B5AABF9F110DBDF15E8143",
+    "target": [
+      -81053.1,
+      453.8,
+      -46952.4
+    ],
+    "eye": [
+      -81304.5,
+      444.9,
+      -46891.7
+    ],
+    "yawDeg": -76.41,
+    "pitchDeg": -1.97,
+    "distance": 258.7,
+    "fovDeg": 45,
+    "hour": 14.22,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:43:45Z"
+  },
+  {
+    "biomeId": "48462-Newwworld.mod",
+    "biomeName": "Ashlands",
+    "spotName": "Ashlands (Cat-Lon / Domes)",
+    "cameraCode": "01116CC4475B22994503B7F3473F47D1BF131B793E297E6343",
+    "target": [
+      100568.1,
+      4900.3,
+      124782
+    ],
+    "eye": [
+      100347.8,
+      4955.1,
+      124767.9
+    ],
+    "yawDeg": -93.68,
+    "pitchDeg": 13.94,
+    "distance": 227.5,
+    "fovDeg": 45,
+    "hour": 16.4,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:47:43Z"
+  },
+  {
+    "biomeId": "48462-Newwworld.mod",
+    "biomeName": "Ashlands",
+    "spotName": "Ashlands (Cat-Lon / Domes)",
+    "cameraCode": "013C58AE470BAC91442300D047C9C6D9BF17C7833E00C0C144",
+    "target": [
+      89264.5,
+      1165.4,
+      106496.3
+    ],
+    "eye": [
+      87778.3,
+      1559.9,
+      106301.1
+    ],
+    "yawDeg": -97.48,
+    "pitchDeg": 14.75,
+    "distance": 1550,
+    "fovDeg": 45,
+    "hour": 16.78,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:48:24Z"
+  },
+  {
+    "biomeId": "55621-rebirth.mod",
+    "biomeName": "The Great Desert",
+    "spotName": "Great Desert (Heft)",
+    "cameraCode": "012B7682473314B6440F568CC731490AC0AAD89EBC3E329C44",
+    "target": [
+      66796.3,
+      1456.6,
+      -71852.1
+    ],
+    "eye": [
+      65758.2,
+      1432.4,
+      -72547.1
+    ],
+    "yawDeg": -123.8,
+    "pitchDeg": -1.11,
+    "distance": 1249.6,
+    "fovDeg": 45,
+    "hour": 17.51,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:49:47Z"
+  },
+  {
+    "biomeId": "55621-rebirth.mod",
+    "biomeName": "The Great Desert",
+    "spotName": "Great Desert (Heft)",
+    "cameraCode": "01854882474186A74428FF8CC782B2E5BFF419A53D3E128044",
+    "target": [
+      66705,
+      1340.2,
+      -72190.3
+    ],
+    "eye": [
+      65709.2,
+      1422.7,
+      -72416.9
+    ],
+    "yawDeg": -102.82,
+    "pitchDeg": 4.62,
+    "distance": 1024.6,
+    "fovDeg": 45,
+    "hour": 17.69,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:50:06Z"
+  },
+  {
+    "biomeId": "63748-rebirth.mod",
+    "biomeName": "Spine Canyon",
+    "spotName": "Great Desert (Heft)",
+    "cameraCode": "0134E0D546A068A844600B56C730E227C0EAC340BD00F0EB44",
+    "target": [
+      27376.1,
+      1347.3,
+      -54795.4
+    ],
+    "eye": [
+      26441.9,
+      1258.5,
+      -56433.1
+    ],
+    "yawDeg": -150.3,
+    "pitchDeg": -2.7,
+    "distance": 1887.5,
+    "fovDeg": 45,
+    "hour": 18.79,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:52:16Z"
+  },
+  {
+    "biomeId": "56111-rebirth.mod",
+    "biomeName": "Skimsands",
+    "spotName": "Great Desert (Heft)",
+    "cameraCode": "01C562D346B53FCC4421132BC779C303C0E67BF63D0000FA44",
+    "target": [
+      27057.4,
+      1634,
+      -43795.1
+    ],
+    "eye": [
+      25303.6,
+      1874.1,
+      -44726.1
+    ],
+    "yawDeg": -117.96,
+    "pitchDeg": 6.9,
+    "distance": 2000,
+    "fovDeg": 45,
+    "hour": 19.21,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:53:01Z"
+  },
+  {
+    "biomeId": "42192-rebirth.mod",
+    "biomeName": "Vain",
+    "spotName": "Vain (Hive Village)",
+    "cameraCode": "0141BBD6C7FBAE00433A8F43C5995E163F8BFAE9BCF19D7941",
+    "target": [
+      -109942.5,
+      128.7,
+      -3129
+    ],
+    "eye": [
+      -109933.9,
+      128.2,
+      -3116
+    ],
+    "yawDeg": 33.65,
+    "pitchDeg": -1.64,
+    "distance": 15.6,
+    "fovDeg": 45,
+    "hour": 19.94,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:54:21Z"
+  },
+  {
+    "biomeId": "48456-Newwworld.mod",
+    "biomeName": "Deadlands",
+    "spotName": "Black Desert (BDC)",
+    "cameraCode": "01A016FE45843611440EF54EC67B15763F624B073E38031E44",
+    "target": [
+      8130.8,
+      580.9,
+      -13245.3
+    ],
+    "eye": [
+      8644.5,
+      664.1,
+      -12886.6
+    ],
+    "yawDeg": 55.08,
+    "pitchDeg": 7.57,
+    "distance": 632.1,
+    "fovDeg": 45,
+    "hour": 21.05,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:56:24Z"
+  },
+  {
+    "biomeId": "48456-Newwworld.mod",
+    "biomeName": "Deadlands",
+    "spotName": "Deadlands (Iron Spires)",
+    "cameraCode": "01107C0346464419440A934DC6B95A6C3F4C7B8A3EE8060744",
+    "target": [
+      8415,
+      613.1,
+      -13156.8
+    ],
+    "eye": [
+      8830.1,
+      757.4,
+      -12842.8
+    ],
+    "yawDeg": 52.9,
+    "pitchDeg": 15.5,
+    "distance": 540.1,
+    "fovDeg": 45,
+    "hour": 21.53,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:57:16Z"
+  },
+  {
+    "biomeId": "55667-rebirth.mod",
+    "biomeName": "The Eye",
+    "spotName": "The Eye (Vortex)",
+    "cameraCode": "01632E0047FFF3864438B8C9C6E6800BC0C70F39BD40EC0544",
+    "target": [
+      32814.4,
+      1079.6,
+      -25820.1
+    ],
+    "eye": [
+      32375.4,
+      1055.4,
+      -26126.2
+    ],
+    "yawDeg": -124.89,
+    "pitchDeg": -2.59,
+    "distance": 535.7,
+    "fovDeg": 45,
+    "hour": 21.96,
+    "note": "",
+    "capturedUtc": "2026-12-11T06:58:04Z"
+  },
+  {
+    "biomeId": "48745-rebirth.mod",
+    "biomeName": "Leviathan Coast",
+    "spotName": "Leviathan Coast",
+    "cameraCode": "01C71DB6C7F59FC043C53205C894DC48BF27320B3C00F0EB44",
+    "target": [
+      -93243.6,
+      385.2,
+      -136395.1
+    ],
+    "eye": [
+      -94577.1,
+      401.3,
+      -135059.4
+    ],
+    "yawDeg": -44.96,
+    "pitchDeg": 0.49,
+    "distance": 1887.5,
+    "fovDeg": 45,
+    "hour": 23.47,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:00:50Z"
+  },
+  {
+    "biomeId": "42084-rebirth.mod",
+    "biomeName": "Floodlands",
+    "spotName": "Floodlands (Burn\u0027s Tower)",
+    "cameraCode": "01A7DA5FC78AA90843C371A9C75925DFBFCD0BAD3C0000FA44",
+    "target": [
+      -57306.7,
+      136.7,
+      -86755.5
+    ],
+    "eye": [
+      -59276.5,
+      178.9,
+      -87098.8
+    ],
+    "yawDeg": -99.89,
+    "pitchDeg": 1.21,
+    "distance": 2000,
+    "fovDeg": 45,
+    "hour": 0.28,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:02:19Z"
+  },
+  {
+    "biomeId": "55938-rebirth.mod",
+    "biomeName": "Shem",
+    "spotName": "Shem (Oases)",
+    "cameraCode": "011B8581C669318043C9CAAA46BD5205BFF1FC333D00A03E44",
+    "target": [
+      -16578.6,
+      256.4,
+      21861.4
+    ],
+    "eye": [
+      -16957.6,
+      289.9,
+      22522.2
+    ],
+    "yawDeg": -29.84,
+    "pitchDeg": 2.52,
+    "distance": 762.5,
+    "fovDeg": 45,
+    "hour": 1.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:04:41Z"
+  },
+  {
+    "biomeId": "62382-rebirth.mod",
+    "biomeName": "Flats Lagoon",
+    "spotName": "Flats Lagoon (Stilt Town)",
+    "cameraCode": "01F8E19A465421BB4377B53947C6341F40B417EF3DC104E643",
+    "target": [
+      19825,
+      374.3,
+      47541.5
+    ],
+    "eye": [
+      20102.9,
+      427.8,
+      47178.8
+    ],
+    "yawDeg": 142.53,
+    "pitchDeg": 6.69,
+    "distance": 460,
+    "fovDeg": 45,
+    "hour": 2.89,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:07:09Z"
+  },
+  {
+    "biomeId": "56099-rebirth.mod",
+    "biomeName": "Bonefields",
+    "spotName": "Bonefields (Catun)",
+    "cameraCode": "016DF007C653EDDB438A579E47F0852FC0EC804EBE10E48343",
+    "target": [
+      -8700.1,
+      439.9,
+      81071.1
+    ],
+    "eye": [
+      -8800.5,
+      387,
+      80832.9
+    ],
+    "yawDeg": -157.14,
+    "pitchDeg": -11.55,
+    "distance": 263.8,
+    "fovDeg": 45,
+    "hour": 3.71,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:08:43Z"
+  },
+  {
+    "biomeId": "42262-rebirth.mod",
+    "biomeName": "Border Zone",
+    "spotName": "Border Zone (The Hub)",
+    "cameraCode": "015FEE47C76AE1C444460842457E3E2040EEF8523E6614BB44",
+    "target": [
+      -51182.4,
+      1575,
+      3104.5
+    ],
+    "eye": [
+      -50310.1,
+      1881.2,
+      1927.5
+    ],
+    "yawDeg": 143.46,
+    "pitchDeg": 11.8,
+    "distance": 1496.6,
+    "fovDeg": 45,
+    "hour": 4.07,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:09:22Z"
+  },
+  {
+    "biomeId": "42262-rebirth.mod",
+    "biomeName": "Border Zone",
+    "spotName": "Border Zone (The Hub)",
+    "cameraCode": "01195449C77334C944AE2125453A05FDBF7799073E267AF742",
+    "target": [
+      -51540.1,
+      1609.6,
+      2642.1
+    ],
+    "eye": [
+      -51652.8,
+      1626,
+      2593.7
+    ],
+    "yawDeg": -113.26,
+    "pitchDeg": 7.59,
+    "distance": 123.7,
+    "fovDeg": 45,
+    "hour": 4.46,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:10:05Z"
+  },
+  {
+    "biomeId": "51363-rebirth.mod",
+    "biomeName": "The Crater",
+    "spotName": "The Crater",
+    "cameraCode": "01C484A0C7C45F9D44598F9E4748E3843F38CD4C3DE986F944",
+    "target": [
+      -82185.5,
+      1259,
+      81182.7
+    ],
+    "eye": [
+      -80468,
+      1358.8,
+      82195.1
+    ],
+    "yawDeg": 59.48,
+    "pitchDeg": 2.86,
+    "distance": 1996.2,
+    "fovDeg": 45,
+    "hour": 5.11,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:11:16Z"
+  },
+  {
+    "biomeId": "51326-rebirth.mod",
+    "biomeName": "Arach",
+    "spotName": "Arach",
+    "cameraCode": "01048EDEC7D88D3E433C3C6947C2A837408791073D00802244",
+    "target": [
+      -113948,
+      190.6,
+      59708.2
+    ],
+    "eye": [
+      -113773.5,
+      212.1,
+      59082.5
+    ],
+    "yawDeg": 164.42,
+    "pitchDeg": 1.9,
+    "distance": 650,
+    "fovDeg": 45,
+    "hour": 5.5,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:11:58Z"
+  },
+  {
+    "biomeId": "55664-rebirth.mod",
+    "biomeName": "Bast",
+    "spotName": "Bast",
+    "cameraCode": "019BC1B545CBC007443E94C0C7E3D6C13FBDE2803D0000FA44",
+    "target": [
+      5816.2,
+      543,
+      -98600.5
+    ],
+    "eye": [
+      7809.1,
+      668.8,
+      -98487.9
+    ],
+    "yawDeg": 86.77,
+    "pitchDeg": 3.61,
+    "distance": 2000,
+    "fovDeg": 45,
+    "hour": 7.93,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:16:32Z"
+  },
+  {
+    "biomeId": "55636-rebirth.mod",
+    "biomeName": "Burning Forest",
+    "spotName": "Burning Forest",
+    "cameraCode": "011F077EC6A6812F44CC8F2C47B9798EBFE931BA3C00A0A544",
+    "target": [
+      -16257.8,
+      702,
+      44175.8
+    ],
+    "eye": [
+      -17446.1,
+      732.1,
+      44761.2
+    ],
+    "yawDeg": -63.78,
+    "pitchDeg": 1.3,
+    "distance": 1325,
+    "fovDeg": 45,
+    "hour": 10.28,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:20:53Z"
+  },
+  {
+    "biomeId": "42254-rebirth.mod",
+    "biomeName": "Cannibal Plains",
+    "spotName": "Cannibal Plains",
+    "cameraCode": "01465165C7BE806044B7CDDCC7A6DA0C3F3259AF3C0000FA44",
+    "target": [
+      -58705.3,
+      898,
+      -113051.4
+    ],
+    "eye": [
+      -57659.8,
+      940.8,
+      -111347
+    ],
+    "yawDeg": 31.52,
+    "pitchDeg": 1.23,
+    "distance": 2000,
+    "fovDeg": 45,
+    "hour": 10.55,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:21:24Z"
+  },
+  {
+    "biomeId": "48745-rebirth.mod",
+    "biomeName": "Leviathan Coast",
+    "spotName": "Cannibal Plains",
+    "cameraCode": "0124587EC7C7DC224521D4F6C76E72E03F30D4BA3E00D0CF44",
+    "target": [
+      -65112.1,
+      2605.8,
+      -126376.3
+    ],
+    "eye": [
+      -63584.9,
+      3199.1,
+      -126658.4
+    ],
+    "yawDeg": 100.47,
+    "pitchDeg": 20.91,
+    "distance": 1662.5,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:22:20Z"
+  },
+  {
+    "biomeId": "48678-Newwworld.mod",
+    "biomeName": "Stobe\u0027s Gamble",
+    "spotName": "Stobe\u0027s Gamble",
+    "cameraCode": "01759D644767830E4318E85247EF9E1DBFD0BCB93DEEBC3E43",
+    "target": [
+      58525.5,
+      142.5,
+      53992.1
+    ],
+    "eye": [
+      58415.8,
+      159.8,
+      54147.2
+    ],
+    "yawDeg": -35.28,
+    "pitchDeg": 5.2,
+    "distance": 190.7,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:24:19Z"
+  },
+  {
+    "biomeId": "42252-rebirth.mod",
+    "biomeName": "The Shrieking Forest",
+    "spotName": "The Shrieking Forest",
+    "cameraCode": "01CB4198C70C548B44773299C72C0A07407469103E0000FA44",
+    "target": [
+      -77955.6,
+      1114.6,
+      -78436.9
+    ],
+    "eye": [
+      -76256.4,
+      1395.7,
+      -79453.6
+    ],
+    "yawDeg": 120.89,
+    "pitchDeg": 8.08,
+    "distance": 2000,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:25:27Z"
+  },
+  {
+    "biomeId": "42252-rebirth.mod",
+    "biomeName": "The Shrieking Forest",
+    "spotName": "The Shrieking Forest",
+    "cameraCode": "0195FF9AC7941C6244552796C7BFD9DB3F9B1E3F3E00C0C144",
+    "target": [
+      -79359.2,
+      904.4,
+      -76878.7
+    ],
+    "eye": [
+      -77852.5,
+      1192.1,
+      -77101.4
+    ],
+    "yawDeg": 98.41,
+    "pitchDeg": 10.69,
+    "distance": 1550,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:25:48Z"
+  },
+  {
+    "biomeId": "48447-Newwworld.mod",
+    "biomeName": "The Swamp",
+    "spotName": "The Swamp",
+    "cameraCode": "01E7FE12C73EB7D542341E2D47F9D232BB2A30743EA6292F44",
+    "target": [
+      -37630.9,
+      106.9,
+      44318.2
+    ],
+    "eye": [
+      -37632.8,
+      272.4,
+      44999
+    ],
+    "yawDeg": -0.16,
+    "pitchDeg": 13.66,
+    "distance": 700.7,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:28:39Z"
+  },
+  {
+    "biomeId": "65822-rebirth.mod",
+    "biomeName": "The Crags",
+    "spotName": "The Crags",
+    "cameraCode": "019C03B94701132844E4FF5B47F8A363BEC34A823E00C0C144",
+    "target": [
+      94727.2,
+      672.3,
+      56319.9
+    ],
+    "eye": [
+      94396.5,
+      1062.5,
+      57783.1
+    ],
+    "yawDeg": -12.74,
+    "pitchDeg": 14.58,
+    "distance": 1550,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:29:27Z"
+  },
+  {
+    "biomeId": "62170-rebirth.mod",
+    "biomeName": "The Outlands",
+    "spotName": "Stormgap Coast",
+    "cameraCode": "010EF1C447F9552143458CF04398FF3740D0F92F3D0000FA44",
+    "target": [
+      100834.1,
+      161.3,
+      481.1
+    ],
+    "eye": [
+      101360.6,
+      247.2,
+      -1446.5
+    ],
+    "yawDeg": 164.72,
+    "pitchDeg": 2.46,
+    "distance": 2000,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:30:39Z"
+  },
+  {
+    "biomeId": "51287-rebirth.mod",
+    "biomeName": "Stenn Desert",
+    "spotName": "Stenn Desert",
+    "cameraCode": "01D5E0B4C7F6E59C44FC9F5046E8C9EDBFAC1AFF3D00E07644",
+    "target": [
+      -92609.7,
+      1255.2,
+      13352
+    ],
+    "eye": [
+      -93549.5,
+      1377.9,
+      13074.7
+    ],
+    "yawDeg": -106.44,
+    "pitchDeg": 7.14,
+    "distance": 987.5,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:33:56Z"
+  },
+  {
+    "biomeId": "48744-rebirth.mod",
+    "biomeName": "Purple Sands",
+    "spotName": "Purple Sands",
+    "cameraCode": "01BD13A5C7C3649944BFBBB1C723363640C8CD163E00E0DD44",
+    "target": [
+      -84519.5,
+      1227.1,
+      -90999.5
+    ],
+    "eye": [
+      -84009.8,
+      1487.6,
+      -92679.7
+    ],
+    "yawDeg": 163.12,
+    "pitchDeg": 8.44,
+    "distance": 1775,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:35:43Z"
+  },
+  {
+    "biomeId": "44871-Newwworld.mod",
+    "biomeName": "Skinner\u0027s Roam",
+    "spotName": "Skinner\u0027s Roam",
+    "cameraCode": "0105A9C4C6AAE2774443C858C622D8233F778F283E00F0EB44",
+    "target": [
+      -25172.5,
+      991.5,
+      -13874.1
+    ],
+    "eye": [
+      -24060.5,
+      1300.8,
+      -12380.6
+    ],
+    "yawDeg": 36.67,
+    "pitchDeg": 9.43,
+    "distance": 1887.5,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:38:12Z"
+  },
+  {
+    "biomeId": "57724-rebirth.mod",
+    "biomeName": "Royal Valley",
+    "spotName": "Royal Valley",
+    "cameraCode": "01225B0247B8B9AA44FCBBC94762B929C0680DF9BDEFC00542",
+    "target": [
+      33371.1,
+      1365.8,
+      103288
+    ],
+    "eye": [
+      33355.5,
+      1361.7,
+      103258.7
+    ],
+    "yawDeg": -151.94,
+    "pitchDeg": -6.97,
+    "distance": 33.4,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:39:26Z"
+  },
+  {
+    "biomeId": "49388-rebirth.mod",
+    "biomeName": "Rebirth",
+    "spotName": "Rebirth",
+    "cameraCode": "01688B2CC7F26097442E1D5CC76C1C01402857203C6AB84B43",
+    "target": [
+      -44171.4,
+      1211,
+      -56349.2
+    ],
+    "eye": [
+      -43987.7,
+      1213,
+      -56437.2
+    ],
+    "yawDeg": 115.59,
+    "pitchDeg": 0.56,
+    "distance": 203.7,
+    "fovDeg": 45,
+    "hour": 10.57,
+    "note": "",
+    "capturedUtc": "2026-12-11T07:40:57Z"
+  }
+]

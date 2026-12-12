@@ -1,0 +1,18 @@
+{
+ "source": "PZA Kenshi Motion Lab, move hip_thrust (motionlab/moves.py dance_moves), baked on human_male, exported with motionlab.kenshi_export.build (keys relative to male_skeleton bind pose, by bone handle), travel removed; animations only, no bones (author PZA, GPLv3)",
+ "clips": {
+  "hip_thrust": {
+   "kenshi_name": "pza_hip_thrust",
+   "length_s": 4.3636,
+   "keys_per_s": 30.0,
+   "travel_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "travel_removed": true,
+   "relocates": false
+  }
+ },
+ "tracks": 30
+}

@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- PZA's Scene Scouter for Meitou (author PZA, GPLv3 or later). Private dev tool for scouting Title Screen scenes. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>PZAMeitouSceneScout</AssemblyName>
+    <RootNamespace>PZA.SceneScout.Meitou</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>0.7.1</Version>
+    <Authors>PZA</Authors>
+    <Company>PZA</Company>
+    <Product>PZA's Scene Scouter for Meitou</Product>
+    <Copyright>PZA, GPLv3 or later</Copyright>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=PZAMeitouSceneScout/mod</PathMap>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)local.props" Condition="'$(MeitouDir)' == '' And Exists('$(MSBuildThisFileDirectory)local.props')" />
+  <ItemGroup>
+    <Reference Include="MeitouClient"><HintPath>$(MeitouDir)\MeitouClient.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Simulation"><HintPath>$(MeitouDir)\Meitou.Simulation.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Core"><HintPath>$(MeitouDir)\Meitou.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Data"><HintPath>$(MeitouDir)\Meitou.Data.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(MeitouDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- PZA's Meitou UI shared kit (the host-split kit supports both 0.26.2 and 0.26.3+/0.27.0) -->
+    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaFit.cs" Link="PzaMeitouUi\PzaFit.cs" />
+    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaFont.cs" Link="PzaMeitouUi\PzaFont.cs" />
+    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaHostShape.cs" Link="PzaMeitouUi\PzaHostShape.cs" />
+    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaLayout.cs" Link="PzaMeitouUi\PzaLayout.cs" />
+    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaPortrait.cs" Link="PzaMeitouUi\PzaPortrait.cs" />
+    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaStrings.cs" Link="PzaMeitouUi\PzaStrings.cs" />
+    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaTinyButton.cs" Link="PzaMeitouUi\PzaTinyButton.cs" />
+    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaUi.cs" Link="PzaMeitouUi\PzaUi.cs" />
+    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaWindow.cs" Link="PzaMeitouUi\PzaWindow.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="check" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="tools\**;out\**" />
+    <None Remove="tools\**;out\**" />
+    <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="anim\pza_hip_thrust.skeleton;anim\pza_hip_thrust.json" CopyToOutputDirectory="PreserveNewest" LinkBase="anim" />
+  </ItemGroup>
+  <Target Name="CheckMeitouDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(MeitouDir)\MeitouClient.dll')"
+           Text="MeitouClient.dll not found in MeitouDir='$(MeitouDir)'. Set MeitouDir or mod\local.props." />
+  </Target>
+</Project>
