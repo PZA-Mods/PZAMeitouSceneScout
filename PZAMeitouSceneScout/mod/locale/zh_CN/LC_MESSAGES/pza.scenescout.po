@@ -1,0 +1,23 @@
+# PZA's Scene Scouter for Meitou (author PZA, GPLv3 or later): zh_CN. Hand-written; corrections welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+msgid "Title scene"
+msgstr "标题画面场景"
+
+msgid "From my last save"
+msgstr "来自我的最后存档"
+
+msgid "Pick by hand"
+msgstr "手动选择"
+
+msgid "Title screen scene"
+msgstr "标题画面场景（手动）"
+
+msgid "From my last save (default): the title screen shows the captured scene nearest where your squad was in the save Continue loads (its town's scene, else the nearest scene, else one of its region), read from the save without loading it. With no save, or no scene near or in that region, it shows the scene picked by hand. Pick by hand: always the scene chosen in 'Title screen scene' below; picking a scene there or on the title switches to this."
+msgstr "来自我的最后存档（默认）：标题画面显示离“继续”所载入存档中你的小队所在位置最近的已捕获场景（其城镇的场景，否则最近的场景，否则其区域中的一个场景）；读取存档时不载入世界。没有存档，或附近和该区域都没有场景时，显示手动选择的场景。手动选择：始终显示下方“标题画面场景（手动）”中选定的场景；在那里或在标题画面上选择场景会切换到此项。"
+
+msgid "The scene picked by hand: Meitou's own view, or a scene captured with the Scene Scouter. Shown when 'Title scene' is 'Pick by hand', or when your last save gives no scene; picking one here switches 'Title scene' to 'Pick by hand'. Kept for the next launch. Meitou's staged wanderer, fight and ridge exist only at Okran's Pride."
+msgstr "手动选择的场景：Meitou 自带视角，或用 Scene Scouter 捕获的场景。当“标题画面场景”为“手动选择”，或最后存档没有对应场景时显示；在此选择会把“标题画面场景”切换为“手动选择”。下次启动时保留。"

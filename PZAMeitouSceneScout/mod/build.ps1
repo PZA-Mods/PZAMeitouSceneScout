@@ -19,6 +19,7 @@ if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 New-Item -ItemType Directory -Force (Join-Path $stage "anim") | Out-Null
 Copy-Item (Join-Path $bin "PZAMeitouSceneScout.dll"), (Join-Path $bin "meitou.json"), (Join-Path $modDir "PZASceneScout.mod") $stage
 Copy-Item (Join-Path $bin "anim\*") (Join-Path $stage "anim")
+Copy-Item (Join-Path $modDir "locale") $stage -Recurse -Force
 
 if ($Check) {
     $runArgs = @("run", "--project", "$root\tests\check\check.csproj", "-c", "Release")

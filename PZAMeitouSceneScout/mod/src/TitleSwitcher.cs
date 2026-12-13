@@ -42,8 +42,11 @@ public static class TitleSwitcher
         s_log = context.Log;
         s_folder = context.Folder;
         s_pickPath = Path.Combine(s_folder, "title-scene.txt");
+        s_settings = settings;
+        s_group = group;
         Reload();
         LoadPick();
+        AutoScene.Init(s_folder, context.Log, read: FromSave);
 
         var game = typeof(WorldSession).Assembly;
         var comp = game.GetType("Meitou.Game.Title.TitleComposition");
@@ -112,7 +115,7 @@ public static class TitleSwitcher
 
         context.AddUi(new TitlePickerUi());
         HookSetting(group, settings);
-        context.Log($"Title scene picker ready: {s_scenes.Count} scenes (Meitou default + captured); title shows '{s_pickedName}'");
+        context.Log($"Title scene picker ready: {s_scenes.Count} scenes (Meitou default + captured); title scene: {settings.TitleMode}; picked by hand: '{s_pickedName}'");
     }
 
     // The title calls TitleComposition.Place every frame while it shows (TitleScreen.ApplyTitleCamera), so a Place within the last
@@ -166,6 +169,8 @@ public static class TitleSwitcher
             // The picked scene again from the new file (its placed actors may have changed in the Scene Scouter).
             if (s_picked is { } old)
                 s_picked = list.FirstOrDefault(x => x.Code == old.Code && x.FileIndex == old.FileIndex) ?? list.FirstOrDefault(x => x.Code == old.Code) ?? old;
+            if (s_hand is { } hand)
+                s_hand = list.FirstOrDefault(x => x.Code == hand.Code && x.FileIndex == hand.FileIndex) ?? list.FirstOrDefault(x => x.Code == hand.Code) ?? hand;
         }
     }
 
@@ -288,6 +293,11 @@ public static class TitleSwitcher
             settings.TitleScene = PickedName;
             group.Changed += s =>
             {
+                if (s.Key == nameof(ScoutSettings.TitleMode))
+                {
+                    ModeChanged();
+                    return;
+                }
                 if (!ReferenceEquals(s, setting))
                 {
                     if (s.Label.StartsWith("Stage the wanderer", StringComparison.Ordinal) || s.Label.StartsWith("Roadside fight", StringComparison.Ordinal)
@@ -297,12 +307,90 @@ public static class TitleSwitcher
                 }
                 int i = Array.IndexOf(slots, settings.TitleScene);
                 var list = Scenes;
-                if (i >= 0 && i < list.Count) Pick(list[i]);
+                if (i >= 0 && i < list.Count) PickByHand(list[i]);
             };
             s_log($"Title scene picker: Settings > Mods > 'Title screen scene' lists {Math.Min(scenes.Count, slots.Length)} scene(s)");
         }
         else s_log("Title scene picker: the settings list was not found; the picker shows only on the overlay");
     }
+
+    /// <summary>
+    /// 0.8.0: whether Settings > Mods > "Title scene" says "From my last save" (the default).
+    /// </summary>
+    static bool FromSave => s_settings?.TitleMode != AutoScene.ByHand;
+
+    /// <summary>
+    /// The scene picked by hand (Meitou's own view when null): kept in title-scene.txt, shown with "Pick by hand" and whenever the last save
+    /// gives no scene.
+    /// </summary>
+    static TitleScene? s_hand;
+    static ModSettingsGroup? s_group;
+
+    /// <summary>
+    /// A pick on the list or the title's overlay: kept as the hand pick, shown, and "Title scene" set to "Pick by hand" so it stays.
+    /// </summary>
+    internal static void PickByHand(TitleScene scene)
+    {
+        Pick(scene);
+        if (!FromSave || s_settings is null) return;
+
+        s_log("Title scene: picked by hand, so 'Title scene' is now 'Pick by hand'");
+        PZA.MeitouUi.PzaSettings.Set(s_group, s_settings, nameof(ScoutSettings.TitleMode), AutoScene.ByHand);
+    }
+
+    /// <summary>
+    /// "Title scene" changed: the last save's scene again, or the hand pick.
+    /// </summary>
+    static void ModeChanged()
+    {
+        s_log("Title scene: " + s_settings?.TitleMode);
+        if (FromSave)
+        {
+            AutoScene.Retake();
+            s_titleShownMs = -100000;   // find the Continue save again at the next title frame
+            return;
+        }
+
+        ShowHand();
+    }
+
+    /// <summary>
+    /// Shows the hand pick when another scene shows.
+    /// </summary>
+    static void ShowHand()
+    {
+        var hand = s_hand ?? Scenes[0];
+        if (hand.Code != PickedCode) Pick(hand, save: false);
+    }
+
+    /// <summary>
+    /// On the title's frame thread: the title came up (the Continue save looked up) and a finished read's scene shown.
+    /// </summary>
+    static void AutoStep(object host)
+    {
+        long now = s_clock.ElapsedMilliseconds;
+        bool shown = now - s_lastApplyMs > 2000;
+        s_lastApplyMs = now;
+        if (!FromSave) return;
+
+        if (shown || s_titleShownMs < 0)
+        {
+            s_titleShownMs = now;
+            if (!AutoScene.OnTitleShown(host))
+            {
+                ShowHand();
+                return;
+            }
+        }
+
+        if (AutoScene.Take(Scenes, out bool fallback) is { } scene)
+        {
+            if (scene.Code != PickedCode) Pick(scene, save: false, hand: false);
+        }
+        else if (fallback) ShowHand();
+    }
+
+    static long s_lastApplyMs = -100000, s_titleShownMs = -100000;
 
     static void LoadPick()
     {
@@ -317,16 +405,17 @@ public static class TitleSwitcher
         catch { }
     }
 
-    internal static void Pick(TitleScene scene, bool save = true)
+    internal static void Pick(TitleScene scene, bool save = true, bool hand = true)
     {
         string name = scene.Name, code = scene.Code;
+        if (hand) s_hand = scene;
         var pose = code.Length == 0 ? null : WorldCameraCode.Decode(code);
         lock (s_gate) { s_pickedCode = code; s_pickedName = name; s_pose = pose; s_picked = pose is null ? null : scene; }
         s_placeLogged = 0;
         s_rebuild = true;
         NativeLook.Relog();
         if (save) try { File.WriteAllText(s_pickPath, code); } catch { }
-        s_log($"Title scene: {name}{(code.Length > 0 ? " (" + code + ")" : "")}" +
+        s_log($"Title scene{(hand ? "" : " (from the last save)")}: {name}{(code.Length > 0 ? " (" + code + ")" : "")}" +
             (pose is not null ? $" [{scene.BiomeName}; {(scene.Hour is { } h ? $"captured at {h:0.00} h" : "no captured hour")}]" : ""));
     }
 
@@ -381,7 +470,18 @@ public static class TitleSwitcher
 
     static void ApplyTitlePrefix(object __instance)
     {
-        if (s_hostField?.GetValue(__instance) is { } host) s_titleHost = host;
+        if (s_hostField?.GetValue(__instance) is { } host)
+        {
+            s_titleHost = host;
+            try
+            {
+                AutoStep(host);
+            }
+            catch (Exception ex)
+            {
+                s_log("Title scene from the last save: " + ex.Message);
+            }
+        }
         if (!s_rebuild || s_dispose is null) return;
         s_rebuild = false;
         try
@@ -434,7 +534,7 @@ public static class TitleSwitcher
             {
                 if (!int.TryParse(ctx.Argument, out int i)) return;
                 var list = Scenes;
-                if (i >= 0 && i < list.Count) Pick(list[i]);
+                if (i >= 0 && i < list.Count) PickByHand(list[i]);
             });
             string control = r.RegisterControl("picker", Build);
             r.Contribute(UiSlots.Overlay, c => c.CreateControl(control));

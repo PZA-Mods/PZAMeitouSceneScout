@@ -55,6 +55,13 @@ public static class ScoutDriver
         log($"catalog ready: {Iconic.Count} iconic, {AllBiomes.Count} biomes, {Towns.Count} towns; {CapturedCount} captured scenes in {s_capturePath}");
     }
 
+    /// <summary>The BIOME_GROUP id and name under (x, z); empty before the catalog is read or off every painted region.</summary>
+    internal static (string Id, string Name) BiomeAt(Vector2 at)
+    {
+        string id = s_pop?.BiomeGroupAt(at) ?? "";
+        return (id, s_biomeNames.TryGetValue(id, out var name) ? name : "");
+    }
+
     public static void QueueTeleport(ScoutSpot spot)
     {
         LastSpotName = spot.Label;

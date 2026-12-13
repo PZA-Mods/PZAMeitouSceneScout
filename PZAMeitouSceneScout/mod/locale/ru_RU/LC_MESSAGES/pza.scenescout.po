@@ -1,0 +1,23 @@
+# PZA's Scene Scouter for Meitou (author PZA, GPLv3 or later): ru_RU. Hand-written; corrections welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru_RU\n"
+
+msgid "Title scene"
+msgstr "Сцена титульного экрана"
+
+msgid "From my last save"
+msgstr "Из последнего сохранения"
+
+msgid "Pick by hand"
+msgstr "Выбрать вручную"
+
+msgid "Title screen scene"
+msgstr "Сцена титульного экрана (вручную)"
+
+msgid "From my last save (default): the title screen shows the captured scene nearest where your squad was in the save Continue loads (its town's scene, else the nearest scene, else one of its region), read from the save without loading it. With no save, or no scene near or in that region, it shows the scene picked by hand. Pick by hand: always the scene chosen in 'Title screen scene' below; picking a scene there or on the title switches to this."
+msgstr "Из последнего сохранения (по умолчанию): титульный экран показывает записанную сцену, ближайшую к месту, где был ваш отряд в сохранении, которое загружает «Продолжить» (сцену его города, иначе ближайшую сцену, иначе одну из сцен его региона); сохранение читается без загрузки мира. Если сохранения нет или рядом и в этом регионе нет сцены, показывается сцена, выбранная вручную. Выбрать вручную: всегда сцена, выбранная ниже в «Сцена титульного экрана (вручную)»; выбор сцены там или на титульном экране включает этот режим."
+
+msgid "The scene picked by hand: Meitou's own view, or a scene captured with the Scene Scouter. Shown when 'Title scene' is 'Pick by hand', or when your last save gives no scene; picking one here switches 'Title scene' to 'Pick by hand'. Kept for the next launch. Meitou's staged wanderer, fight and ridge exist only at Okran's Pride."
+msgstr "Сцена, выбранная вручную: собственный вид Meitou или сцена, записанная Scene Scouter. Показывается, когда «Сцена титульного экрана» — «Выбрать вручную» или когда последнее сохранение не даёт сцены; выбор здесь переключает «Сцена титульного экрана» на «Выбрать вручную». Сохраняется до следующего запуска."

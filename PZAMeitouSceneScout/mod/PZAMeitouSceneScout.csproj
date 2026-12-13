@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <Version>0.7.1</Version>
+    <Version>0.8.0</Version>
     <Authors>PZA</Authors>
     <Company>PZA</Company>
     <Product>PZA's Scene Scouter for Meitou</Product>
@@ -29,15 +29,16 @@
   </ItemGroup>
   <ItemGroup>
     <!-- PZA's Meitou UI shared kit (the host-split kit supports both 0.26.2 and 0.26.3+/0.27.0) -->
-    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaFit.cs" Link="PzaMeitouUi\PzaFit.cs" />
-    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaFont.cs" Link="PzaMeitouUi\PzaFont.cs" />
-    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaHostShape.cs" Link="PzaMeitouUi\PzaHostShape.cs" />
-    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaLayout.cs" Link="PzaMeitouUi\PzaLayout.cs" />
-    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaPortrait.cs" Link="PzaMeitouUi\PzaPortrait.cs" />
-    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaStrings.cs" Link="PzaMeitouUi\PzaStrings.cs" />
-    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaTinyButton.cs" Link="PzaMeitouUi\PzaTinyButton.cs" />
-    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaUi.cs" Link="PzaMeitouUi\PzaUi.cs" />
-    <Compile Include="..\..\PZAMeitouUi-hostsplit\src\PzaWindow.cs" Link="PzaMeitouUi\PzaWindow.cs" />
+    <Compile Include="..\..\PZAMeitouUi\src\PzaFit.cs" Link="PzaMeitouUi\PzaFit.cs" />
+    <Compile Include="..\..\PZAMeitouUi\src\PzaFont.cs" Link="PzaMeitouUi\PzaFont.cs" />
+    <Compile Include="..\..\PZAMeitouUi\src\PzaHostShape.cs" Link="PzaMeitouUi\PzaHostShape.cs" />
+    <Compile Include="..\..\PZAMeitouUi\src\PzaLayout.cs" Link="PzaMeitouUi\PzaLayout.cs" />
+    <Compile Include="..\..\PZAMeitouUi\src\PzaPortrait.cs" Link="PzaMeitouUi\PzaPortrait.cs" />
+    <Compile Include="..\..\PZAMeitouUi\src\PzaSession.cs" Link="PzaMeitouUi\PzaSession.cs" />
+    <Compile Include="..\..\PZAMeitouUi\src\PzaStrings.cs" Link="PzaMeitouUi\PzaStrings.cs" />
+    <Compile Include="..\..\PZAMeitouUi\src\PzaTinyButton.cs" Link="PzaMeitouUi\PzaTinyButton.cs" />
+    <Compile Include="..\..\PZAMeitouUi\src\PzaUi.cs" Link="PzaMeitouUi\PzaUi.cs" />
+    <Compile Include="..\..\PZAMeitouUi\src\PzaWindow.cs" Link="PzaMeitouUi\PzaWindow.cs" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="check" />
@@ -46,6 +47,7 @@
     <Compile Remove="tools\**;out\**" />
     <None Remove="tools\**;out\**" />
     <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="locale\**\*.po" CopyToOutputDirectory="PreserveNewest" />
     <None Include="anim\pza_hip_thrust.skeleton;anim\pza_hip_thrust.json" CopyToOutputDirectory="PreserveNewest" LinkBase="anim" />
   </ItemGroup>
   <Target Name="CheckMeitouDir" BeforeTargets="ResolveAssemblyReferences">

@@ -16,6 +16,7 @@ public sealed class ScoutMod : IMod
     public void Initialize(ModContext context)
     {
         s_log = context.Log;
+        context.AddTranslations("pza.scenescout");   // locale/<language>/LC_MESSAGES/pza.scenescout.po: the settings' texts
         var group = context.AddSettings(s_settings);
         foreach (var line in PzaSettings.Keep(group, context.Folder)) context.Log(line);
 
@@ -54,7 +55,7 @@ public sealed class ScoutMod : IMod
         context.AddConsoleCommand("scout", Usage,
             "PZA Scene Scouter: teleport Free Cam to any biome/landmark and capture Title Screen WorldCameraCodes",
             ctx => RunConsole(ctx.Arguments));
-        context.Log("PZA Scene Scouter 0.7.1 ready (SCOUT button, Settings > Mods, F10, or 'scout ui').");
+        context.Log("PZA Scene Scouter 0.8.0 ready (SCOUT button, Settings > Mods, F10, or 'scout ui').");
     }
 
     static string RunConsole(IReadOnlyList<string> args)

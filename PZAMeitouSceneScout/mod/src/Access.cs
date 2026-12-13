@@ -16,7 +16,8 @@ public static class Access
     public static MethodInfo ApplyCamera = null!;
     public static MethodInfo? UpdateCameraLeash;
 
-    public static AccessTools.FieldRef<object, WorldSession> Session = null!;
+    /// GameHost.Session: a WorldSession field to Meitou 0.27.1-nightly.20261211.2, a ClientSession field after (PzaSession); null on a replica.
+    public static PzaSessionGetter Session = null!;
     public static AccessTools.FieldRef<object, WorldCamera> Camera = null!;
     public static AccessTools.FieldRef<object, object> Player = null!;
     public static AccessTools.FieldRef<object, object>? Scene;
@@ -37,7 +38,8 @@ public static class Access
             "GameHost.ApplyCamera(CameraState) (or CameraSync)", missing);
         UpdateCameraLeash = PzaHostShape.Find(GameHost!, "UpdateCameraLeash", [typeof(bool)], out _);
 
-        Session = Field<WorldSession>(GameHost!, "Session", missing);
+        if (PzaSession.Bind(GameHost) is { } session) Session = session;
+        else missing.Add("GameHost.Session (" + PzaSession.Shape(GameHost) + ")");
         Camera = Field<WorldCamera>(GameHost!, "Camera", missing);
 
         var pf = AccessTools.Field(GameHost, "Player");
