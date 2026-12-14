@@ -509,6 +509,13 @@ public static class TitleSwitcher
     internal static List<TitleScene> Scenes { get { lock (s_gate) return s_scenes; } }
     internal static string PickedCode { get { lock (s_gate) return s_pickedCode; } }
     internal static string PickedName { get { lock (s_gate) return s_pickedName; } }
+
+    /// <summary>
+    /// For "scout status": the title-scene mode, the scene now picked and the hand pick.
+    /// </summary>
+    internal static string StatusText() =>
+        $"title scene: {s_settings?.TitleMode ?? AutoScene.FromSave}; showing '{PickedName}'; picked by hand: '{s_hand?.Name ?? "Meitou default"}'; "
+        + $"{s_scenes.Count} scenes";
     internal static bool Open { get => s_open; set => s_open = value; }
 
     /// <summary>The picker on the title's overlay: a header button (opens / closes the list) and one button per scene.</summary>

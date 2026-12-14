@@ -18,6 +18,12 @@ public static class Access
 
     /// GameHost.Session: a WorldSession field to Meitou 0.27.1-nightly.20261211.2, a ClientSession field after (PzaSession); null on a replica.
     public static PzaSessionGetter Session = null!;
+
+    /// <summary>
+    /// GameHost.Session as stored, typed object: a WorldSession in a local game (single player or a server's host), another ClientSession on a
+    /// joined server's replica (Meitou 0.27.1 nightlies). A field before 0.27.1-nightly.20261212.2, a field or property after.
+    /// </summary>
+    static Func<object, object?>? s_rawSession;
     public static AccessTools.FieldRef<object, WorldCamera> Camera = null!;
     public static AccessTools.FieldRef<object, object> Player = null!;
     public static AccessTools.FieldRef<object, object>? Scene;
@@ -40,6 +46,8 @@ public static class Access
 
         if (PzaSession.Bind(GameHost) is { } session) Session = session;
         else missing.Add("GameHost.Session (" + PzaSession.Shape(GameHost) + ")");
+        s_rawSession = RawSessionReader(GameHost!);
+        if (s_rawSession is null) missing.Add("GameHost.Session (raw read)");
         Camera = Field<WorldCamera>(GameHost!, "Camera", missing);
 
         var pf = AccessTools.Field(GameHost, "Player");
@@ -66,6 +74,28 @@ public static class Access
         }
         catch { }
         return 0f;
+    }
+
+    /// <summary>
+    /// True on a joined server's replica: the host holds a session that is not a WorldSession. A failed read counts as not joined.
+    /// </summary>
+    public static bool Joined(object host)
+    {
+        try
+        {
+            return s_rawSession?.Invoke(host) is { } session && session is not WorldSession;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    static Func<object, object?>? RawSessionReader(Type owner)
+    {
+        if (AccessTools.Field(owner, "Session") is { IsStatic: false } f) return f.GetValue;
+        if (AccessTools.Property(owner, "Session") is { GetMethod.IsStatic: false } p) return o => p.GetValue(o);
+        return null;
     }
 
     public static void Notice(object host, string text)

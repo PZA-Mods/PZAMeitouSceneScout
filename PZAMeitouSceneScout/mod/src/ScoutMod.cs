@@ -9,7 +9,21 @@ namespace PZA.SceneScout.Meitou;
 
 public sealed class ScoutMod : IMod
 {
-    const string Usage = "scout ui | goto <biome or town> | title | capture [note] | overlay | code <hex> | back | list [filter]";
+    const string Version = "0.8.2";
+    const string Usage = "scout help | status | ui | goto <biome or town> | title | capture [note] | overlay | code <hex> | back | list [filter]";
+
+    /// <summary>
+    /// "scout help": every subcommand, who may run it, and where to read more. Scene Scout is a single player dev tool: it has no admin
+    /// subcommands (no on/off, reset or reload), and in a joined game everything but help, status, ui, overlay and list is refused.
+    /// </summary>
+    const string HelpText = "PZA's Scene Scouter console (single player only: a dev tool; keep it off multiplayer servers):\n"
+        + "  scout help              this list (anyone)\n"
+        + "  scout status            version, joined or not, scouting, captured scenes, the title scene (anyone, read-only)\n"
+        + "  scout ui | overlay      the Scouter window / the title overlay\n"
+        + "  scout list [filter]     iconic spots and biomes\n"
+        + "  scout goto <name> | title | code <hex> | back    move the free camera (single player only)\n"
+        + "  scout capture [note]    save the current view as a title scene (single player only)\n"
+        + "No admin subcommands: nothing here changes a shared world. More: the README's \"Console and admin commands\".";
     static Action<string> s_log = _ => { };
     static readonly ScoutSettings s_settings = new();
 
@@ -51,18 +65,25 @@ public sealed class ScoutMod : IMod
         PzaUi.Install(context);
 
         context.AddDebugCommand("PZA's Scene Scouter: toggle window", _ => { ScoutWindow.Toggle(); return "toggled Scene Scouter"; });
-        context.AddDebugCommand("PZA's Scene Scouter: capture current scene", _ => { ScoutDriver.QueueCapture(); return "queued capture"; });
+        context.AddDebugCommand("PZA's Scene Scouter: capture current scene", CaptureFromDebug);
         context.AddConsoleCommand("scout", Usage,
             "PZA Scene Scouter: teleport Free Cam to any biome/landmark and capture Title Screen WorldCameraCodes",
             ctx => RunConsole(ctx.Arguments));
-        context.Log("PZA Scene Scouter 0.8.0 ready (SCOUT button, Settings > Mods, F10, or 'scout ui').");
+        context.Log("PZA Scene Scouter " + Version + " ready (SCOUT button, Settings > Mods, F10, or 'scout ui').");
     }
 
     static string RunConsole(IReadOnlyList<string> args)
     {
         if (args.Count == 0) { ScoutWindow.Toggle(); return "toggled Scene Scouter window"; }
-        switch (args[0].ToLowerInvariant())
+        string verb = args[0].ToLowerInvariant();
+        if (verb is ("title" or "back" or "capture" or "code" or "goto") && ScoutDriver.Refused()) return ScoutDriver.JoinedNote;
+
+        switch (verb)
         {
+            case "help":
+                return HelpText;
+            case "status":
+                return Status();
             case "ui":
                 ScoutWindow.Toggle();
                 return "toggled Scene Scouter window";
@@ -107,6 +128,21 @@ public sealed class ScoutMod : IMod
             default:
                 return Usage;
         }
+    }
+
+    static string Status()
+    {
+        string where = ScoutDriver.Joined ? "a joined game (scouting and capture off: single player only)" : "single player";
+        return $"PZA's Scene Scouter {Version}: {where}; scouting {(ScoutDriver.Scouting ? "on" : "off")}; "
+            + $"{ScoutDriver.CapturedCount} captured scenes; {TitleSwitcher.StatusText()}";
+    }
+
+    static string CaptureFromDebug(DebugCommandContext _)
+    {
+        if (ScoutDriver.Refused()) return ScoutDriver.JoinedNote;
+
+        ScoutDriver.QueueCapture();
+        return "queued capture";
     }
 
     static HarmonyMethod Hook(string name) => new(AccessTools.Method(typeof(ScoutMod), name));

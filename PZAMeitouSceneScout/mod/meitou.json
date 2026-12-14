@@ -1,7 +1,7 @@
 {
   // PZA's Scene Scouter for Meitou (author PZA, GPLv3 or later). Title-scene tool.
   "id": "pza.scenescout",
-  "version": "0.8.0",
+  "version": "0.8.2",
   "apiVersion": 2,
   "assemblies": ["PZAMeitouSceneScout.dll"],
   "entry": "PZA.SceneScout.Meitou.ScoutMod",

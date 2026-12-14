@@ -1,6 +1,6 @@
 # PZA's Scene Scouter for Meitou
 
-> **Version 0.8.0 (beta)**, for Meitou 0.27.0 or newer. Author PZA. Licence GPLv3 or later.
+> **Version 0.8.2 (beta**; 0.8.2: `scout help` / `scout status` console commands; 0.8.1: in a joined multiplayer game scouting is refused with a single-player-only note**)**, for Meitou 0.27.0 or newer. Author PZA. Licence GPLv3 or later.
 
 A title-screen tool for Meitou: the scene behind the title menu, in **Settings > Mods > Title scene**:
 - **From my last save** (the default, new in 0.8.0): the title shows the scene of where your squad was in the save Continue loads: its town's scene, else the nearest scene within 1 km, else one of its region. The save is read without loading the world (`PZAMeitouSceneScout/mod/src/SaveScene.cs`). With no save, or no scene near or in that region, the title shows the scene you picked by hand.

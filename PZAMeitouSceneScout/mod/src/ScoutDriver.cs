@@ -62,21 +62,96 @@ public static class ScoutDriver
         return (id, s_biomeNames.TryGetValue(id, out var name) ? name : "");
     }
 
+    #region Joined game (multiplayer)
+
+    /// <summary>
+    /// The note for a joined game: scouting moves the game's own camera, squad and title files, which a replica doesn't have.
+    /// </summary>
+    public const string JoinedNote = "PZA's Scene Scouter multiplayer: scouting and capture are not available in a joined game (a single player "
+        + "dev tool: it needs the game's own world); they stay off until you play single player.";
+
+    /// <summary>
+    /// True while this game is a joined server's replica (read once a frame in <see cref="OnApplyCamera"/>).
+    /// </summary>
+    static volatile bool s_joined;
+
+    /// <summary>
+    /// True while this game is a joined server's replica.
+    /// </summary>
+    public static bool Joined => s_joined;
+
+    /// <summary>
+    /// The note was logged for this join; armed again when a local game is back.
+    /// </summary>
+    static bool s_noted;
+
+    /// <summary>
+    /// The host seen last frame, for the message line.
+    /// </summary>
+    static object? s_host;
+
+    /// <summary>
+    /// Refuses a scouting action in a joined game: the note goes to the status line and the game's message line. True when refused.
+    /// </summary>
+    public static bool Refused()
+    {
+        if (!s_joined) return false;
+
+        LastStatus = JoinedNote;
+        if (s_host is { } host) Access.Notice(host, JoinedNote);
+        return true;
+    }
+
+    static void WatchJoin(object host)
+    {
+        s_host = host;
+        bool joined = Access.Joined(host);
+        if (joined == s_joined) return;
+
+        s_joined = joined;
+        if (!joined)
+        {
+            s_noted = false;
+            return;
+        }
+
+        // Joined: drop anything queued before the switch and leave scouting.
+        s_queue.Clear();
+        Scouting = false;
+        LastStatus = JoinedNote;
+        if (s_noted) return;
+
+        s_noted = true;
+        s_log(JoinedNote);
+    }
+
+    #endregion
+
     public static void QueueTeleport(ScoutSpot spot)
     {
+        if (Refused()) return;
         LastSpotName = spot.Label;
         s_queue.Enqueue(new PendingAction("goto", spot.Position, spot.Label, ""));
     }
 
     public static void QueueCameraCode(string code, string label)
     {
+        if (Refused()) return;
         LastSpotName = label;
         s_queue.Enqueue(new PendingAction("code", Vector3.Zero, label, code));
     }
 
-    public static void QueueReturn() => s_queue.Enqueue(new PendingAction("back", Vector3.Zero, "", ""));
+    public static void QueueReturn()
+    {
+        if (Refused()) return;
+        s_queue.Enqueue(new PendingAction("back", Vector3.Zero, "", ""));
+    }
 
-    public static void QueueCapture(string note = "") => s_queue.Enqueue(new PendingAction("capture", Vector3.Zero, LastSpotName, note));
+    public static void QueueCapture(string note = "")
+    {
+        if (Refused()) return;
+        s_queue.Enqueue(new PendingAction("capture", Vector3.Zero, LastSpotName, note));
+    }
 
     // ---- Placing the title's actors (0.5.0): the ground under the crosshair at the screen's centre, facing the camera ----
 
@@ -87,16 +162,25 @@ public static class ScoutDriver
     public static string CapturePath => s_capturePath;
 
     /// <summary>Sets actor <paramref name="key"/> of scene <paramref name="sceneIndex"/> on the ground under the crosshair, facing the camera.</summary>
-    public static void QueuePlace(int sceneIndex, string key) =>
+    public static void QueuePlace(int sceneIndex, string key)
+    {
+        if (Refused()) return;
         s_queue.Enqueue(new PendingAction("place", Vector3.Zero, key, sceneIndex.ToString(CultureInfo.InvariantCulture)));
+    }
 
     /// <summary>Turns actor <paramref name="key"/> a further 45 degrees (clockwise seen from above).</summary>
-    public static void QueueTurn(int sceneIndex, string key) =>
+    public static void QueueTurn(int sceneIndex, string key)
+    {
+        if (Refused()) return;
         s_queue.Enqueue(new PendingAction("turn", Vector3.Zero, key, sceneIndex.ToString(CultureInfo.InvariantCulture)));
+    }
 
     /// <summary>Clears actor <paramref name="key"/>: the title places it itself again.</summary>
-    public static void QueueClear(int sceneIndex, string key) =>
+    public static void QueueClear(int sceneIndex, string key)
+    {
+        if (Refused()) return;
         s_queue.Enqueue(new PendingAction("clear", Vector3.Zero, key, sceneIndex.ToString(CultureInfo.InvariantCulture)));
+    }
 
     /// <summary>Raised (host thread) after a placement was written; the window and the title re-read the file.</summary>
     public static event Action? PlacementsChanged;
@@ -173,6 +257,7 @@ public static class ScoutDriver
 
     public static void OnApplyCamera(object host, CameraState state)
     {
+        WatchJoin(host);
         var session = Access.Session(host);
         var cam = Access.Camera(host);
         if (session is null || cam is null) return;
